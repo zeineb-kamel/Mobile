@@ -4,7 +4,7 @@
   <p><strong>A hybrid mobile freelance marketplace connecting freelancers, clients, and administrators — built with Ionic/Angular on the frontend and Flask + MongoDB on the backend.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Ionic-8.x-3880FF?logo=ionic&logoColor=white" alt="Ionic 8"/>
+    <img src="https://img.shields.io/badge/Ionic-8.x-3880FF?logo=ionic&logoColor=white" alt="Ionic 8"/>  
     <img src="https://img.shields.io/badge/Angular-20.x-DD0031?logo=angular&logoColor=white" alt="Angular 20"/>
     <img src="https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white" alt="Flask 3"/>
     <img src="https://img.shields.io/badge/MongoDB-7.x-47A248?logo=mongodb&logoColor=white" alt="MongoDB 7"/>
