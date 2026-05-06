@@ -1,0 +1,143 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Setup Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar" [style.width.%]="progressPercent"></div>
+    <div class="step-indicator">Step {{ step }} of {{ totalSteps }}</div>
+  </div>
+
+  <!-- Step 1: Welcome -->
+  <div class="step-content" *ngIf="step === 1">
+    <div class="welcome-icon">F</div>
+    <h1>Welcome, Freelancer!</h1>
+    <p>Let's set up your profile so clients can find you.</p>
+    <ion-button expand="block" (click)="nextStep()" class="continue-btn">Get Started</ion-button>
+  </div>
+
+  <!-- Step 2: Basic Info -->
+  <div class="step-content" *ngIf="step === 2">
+    <h2>Basic Information</h2>
+    <p>Tell us about yourself</p>
+
+    <div class="input-wrapper">
+      <label class="input-label">Full Name</label>
+      <input [(ngModel)]="fullName" type="text" placeholder="Your full name" class="clean-input">
+    </div>
+
+    <!-- Profile Photo Placeholder -->
+    <div class="photo-upload">
+      <div class="photo-circle">{{ fullName ? fullName.charAt(0).toUpperCase() : '?' }}</div>
+      <p>Add a profile photo (optional)</p>
+    </div>
+  </div>
+
+  <!-- Step 3: Bio & Skills -->
+  <div class="step-content" *ngIf="step === 3">
+    <h2>Bio & Skills</h2>
+    <p>What do you do?</p>
+
+    <div class="input-wrapper">
+      <label class="input-label">Bio</label>
+      <textarea [(ngModel)]="bio" placeholder="Tell clients about your experience, expertise, and what makes you unique..." rows="4" class="clean-textarea"></textarea>
+    </div>
+
+    <div class="input-wrapper">
+      <label class="input-label">Skills</label>
+      <div class="skills-input-row">
+        <input [(ngModel)]="skillInput" (keyup.enter)="addSkill()" type="text" placeholder="Type a skill and press Enter" class="clean-input">
+        <ion-button fill="outline" size="small" (click)="addSkill()">Add</ion-button>
+      </div>
+      <div class="skills-tags">
+        <span class="skill-tag" *ngFor="let skill of skills">
+          {{ skill }}
+          <span class="remove-skill" (click)="removeSkill(skill)">&times;</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Upload CV -->
+  <div class="step-content" *ngIf="step === 4">
+    <h2>Upload CV</h2>
+    <p>Upload your resume (PDF)</p>
+
+    <div class="upload-area" (click)="fileInput.click()">
+      <input #fileInput type="file" accept=".pdf" hidden (change)="uploadCV($event)">
+      <div class="upload-icon">
+        <ion-icon name="cloud-upload-outline"></ion-icon>
+      </div>
+      <p *ngIf="!cvUploaded">Click to upload your CV (PDF)</p>
+      <p *ngIf="cvUploaded" class="uploaded-file">{{ cvFileName }}</p>
+    </div>
+
+    <div class="skip-text">
+      <ion-button fill="clear" size="small" (click)="nextStep()">Skip for now</ion-button>
+    </div>
+  </div>
+
+  <!-- Step 5: Portfolio -->
+  <div class="step-content" *ngIf="step === 5">
+    <h2>Portfolio Links</h2>
+    <p>Share your work online</p>
+
+    <div class="input-wrapper">
+      <label class="input-label">GitHub Profile</label>
+      <input [(ngModel)]="githubUrl" type="url" placeholder="https://github.com/your-username" class="clean-input">
+    </div>
+
+    <div class="input-wrapper">
+      <label class="input-label">Personal Website</label>
+      <input [(ngModel)]="websiteUrl" type="url" placeholder="https://your-portfolio.com" class="clean-input">
+    </div>
+  </div>
+
+  <!-- Step 6: Review & Submit -->
+  <div class="step-content" *ngIf="step === 6">
+    <h2>Review & Submit</h2>
+    <p>Review your profile before submitting</p>
+
+    <div class="review-card">
+      <div class="review-item">
+        <span class="review-label">Name</span>
+        <span class="review-value">{{ fullName || 'Not set' }}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">Bio</span>
+        <span class="review-value">{{ (bio || '').substring(0, 80) || 'Not set' }}{{ bio.length > 80 ? '...' : '' }}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">Skills</span>
+        <span class="review-value">{{ skills.length ? skills.join(', ') : 'None added' }}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">CV</span>
+        <span class="review-value">{{ cvUploaded ? 'Uploaded' : 'Not uploaded' }}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">GitHub</span>
+        <span class="review-value">{{ githubUrl || 'Not set' }}</span>
+      </div>
+      <div class="review-item">
+        <span class="review-label">Website</span>
+        <span class="review-value">{{ websiteUrl || 'Not set' }}</span>
+      </div>
+    </div>
+
+    <ion-button expand="block" (click)="submitForReview()" [disabled]="isLoading" class="submit-btn">
+      <ion-spinner *ngIf="isLoading" slot="start" name="crescent"></ion-spinner>
+      {{ isLoading ? 'Submitting...' : 'Submit for Review' }}
+    </ion-button>
+    <p class="submit-note">An admin will review your profile. You'll be notified when approved.</p>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons" *ngIf="step > 1 && step < totalSteps">
+    <ion-button fill="outline" (click)="prevStep()" class="back-btn">Back</ion-button>
+    <ion-button (click)="nextStep()" class="next-btn">Continue</ion-button>
+  </div>
+</ion-content>

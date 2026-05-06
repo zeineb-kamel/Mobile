@@ -1,0 +1,53 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Login</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="auth-container">
+    <div class="auth-header">
+      <h1>Welcome Back</h1>
+      <p>Sign in to continue to FreelanceHub</p>
+    </div>
+
+    <div id="error-container"></div>
+
+    <form (ngSubmit)="login()" class="auth-form">
+      <div class="input-wrapper">
+        <label class="input-label">Email</label>
+        <input
+          [(ngModel)]="email"
+          name="email"
+          type="email"
+          placeholder="Enter your email"
+          required
+          class="clean-input">
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Password</label>
+        <input
+          [(ngModel)]="password"
+          name="password"
+          type="password"
+          placeholder="Enter your password"
+          required
+          class="clean-input">
+      </div>
+
+      <button
+        type="submit"
+        class="auth-button"
+        [disabled]="isLoading">
+        <span *ngIf="isLoading" class="spinner"></span>
+        {{ isLoading ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Don't have an account?</p>
+      <button class="link-button" (click)="goToRegister()">Create Account</button>
+    </div>
+  </div>
+</ion-content>

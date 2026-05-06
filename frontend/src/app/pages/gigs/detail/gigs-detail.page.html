@@ -1,0 +1,60 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/gigs"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gig Details</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ng-container *ngIf="!isLoading && gig">
+    <!-- Gig Header -->
+    <div class="gig-header">
+      <span class="status-badge" [ngClass]="gig.status">{{ gig.status }}</span>
+      <h1>{{ gig.title }}</h1>
+      <div class="price-tag">${{ gig.price }}</div>
+    </div>
+
+    <!-- Gig Content -->
+    <div class="gig-content">
+      <div class="info-section">
+        <h3>Description</h3>
+        <p>{{ gig.description }}</p>
+      </div>
+
+      <div class="info-section" *ngIf="gig.tags?.length">
+        <h3>Tags</h3>
+        <div class="tags-row">
+          <ion-chip *ngFor="let tag of gig.tags" color="primary" outline="true">
+            <ion-label>{{ tag }}</ion-label>
+          </ion-chip>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3>Freelancer</h3>
+        <div class="freelancer-info">
+          <ion-icon name="person-circle" color="primary"></ion-icon>
+          <span>{{ gig.freelancer_name || 'Unknown' }}</span>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3>Posted</h3>
+        <p>{{ gig.created_at | date: 'mediumDate' }}</p>
+      </div>
+
+      <!-- Contact Button -->
+      <ion-button expand="block" class="contact-button" (click)="contactFreelancer()" *ngIf="!isOwnGig">
+        <ion-icon slot="start" name="chatbubble"></ion-icon>
+        Contact Freelancer
+      </ion-button>
+    </div>
+  </ng-container>
+</ion-content>

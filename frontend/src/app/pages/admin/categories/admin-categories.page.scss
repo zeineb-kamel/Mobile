@@ -1,0 +1,106 @@
+.page-content {
+  padding: 16px;
+}
+
+.add-section {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
+
+  h3 {
+    font-family: var(--ion-heading-font);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ion-color-dark);
+    margin: 0 0 16px;
+  }
+
+  ion-button {
+    margin-top: 16px;
+    --background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+  }
+}
+
+.auth-button {
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--ion-heading-font);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.list-section {
+  h3 {
+    font-family: var(--ion-heading-font);
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--ion-color-dark);
+    margin: 0 0 16px;
+  }
+}
+
+.category-item {
+  --background: white;
+  --padding-start: 16px;
+  --padding-end: 8px;
+  margin: 4px 0;
+  border-radius: 12px;
+
+  ion-icon:first-child {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  p {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  color: var(--ion-color-medium);
+
+  ion-icon { font-size: 48px; margin-bottom: 12px; }
+  h3 { font-family: var(--ion-heading-font); color: var(--ion-color-dark); margin: 0 0 8px; }
+  p { margin: 0; }
+}

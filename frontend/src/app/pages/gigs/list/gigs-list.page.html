@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ userRole === 'freelancer' ? 'My Gigs' : userRole === 'admin' ? 'All Gigs' : 'Browse Gigs' }}</ion-title>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="userRole !== 'freelancer'">
+    <ion-searchbar
+      [(ngModel)]="searchQuery"
+      placeholder="Search gigs..."
+      (ionInput)="filterGigs($event)"
+      animated>
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Tags Filter -->
+  <div class="tags-scroll" *ngIf="allTags.length > 0 && userRole !== 'freelancer'">
+    <ion-chip
+      *ngFor="let tag of allTags"
+      [color]="selectedTag === tag ? 'primary' : 'medium'"
+      [outline]="selectedTag !== tag"
+      (click)="filterByTag(tag)">
+      <ion-label>{{ tag }}</ion-label>
+    </ion-chip>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- Gigs List -->
+  <ion-list lines="none" *ngIf="!isLoading">
+    <ion-card
+      *ngFor="let gig of filteredGigs"
+      button
+      (click)="viewGigDetail(gig._id)"
+      class="gig-card">
+      <ion-card-header>
+        <div class="card-header-row">
+          <ion-card-title>{{ gig.title }}</ion-card-title>
+          <ion-badge color="primary">${{ gig.price }}</ion-badge>
+        </div>
+        <ion-card-subtitle *ngIf="gig.freelancer_name">
+          by {{ gig.freelancer_name }}
+        </ion-card-subtitle>
+        <div class="action-buttons" *ngIf="userRole === 'freelancer'" (click)="$event.stopPropagation()">
+          <ion-button fill="clear" color="primary" size="small" (click)="editGig(gig._id, $event)">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" size="small" (click)="deleteGig(gig._id, $event)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+        <div class="action-buttons" *ngIf="userRole === 'admin'" (click)="$event.stopPropagation()">
+          <ion-button fill="clear" color="success" size="small" (click)="approveGig(gig._id, $event)">
+            <ion-icon slot="icon-only" name="checkmark-circle-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" size="small" (click)="rejectGig(gig._id, $event)">
+            <ion-icon slot="icon-only" name="close-circle-outline"></ion-icon>
+          </ion-button>
+        </div>
+        <div class="action-buttons" *ngIf="userRole === 'client'" (click)="$event.stopPropagation()">
+          <ion-button fill="clear" color="primary" size="small" (click)="viewGigDetail(gig._id)">
+            <ion-icon slot="start" name="chatbubble-outline"></ion-icon>
+            Contact
+          </ion-button>
+        </div>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="gig-description">{{ gig.description | slice:0:120 }}{{ gig.description.length > 120 ? '...' : '' }}</p>
+        <div class="tags-row" *ngIf="gig.tags?.length">
+          <ion-chip *ngFor="let tag of gig.tags.slice(0, 4)" size="small" color="primary" outline="true">
+            <ion-label>{{ tag }}</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && filteredGigs.length === 0">
+    <ion-icon name="briefcase-outline"></ion-icon>
+    <h3>No Gigs Found</h3>
+    <p>Try adjusting your search or check back later</p>
+  </div>
+
+  <!-- FAB for Freelancers -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="userRole === 'freelancer'">
+    <ion-fab-button (click)="createGig()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

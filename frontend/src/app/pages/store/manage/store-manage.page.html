@@ -1,0 +1,129 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/store"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Edit Product' : 'Sell Product' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <div class="form-container" *ngIf="!isLoading">
+    <div class="form-header">
+      <h1>{{ isEditing ? 'Edit Your Product' : 'Sell a Digital Product' }}</h1>
+      <p>Share your digital creations with the world</p>
+    </div>
+
+    <form (ngSubmit)="saveProduct()">
+      <div class="input-wrapper">
+        <label class="input-label">Title</label>
+        <input
+          [(ngModel)]="title"
+          name="title"
+          type="text"
+          placeholder="e.g., Premium UI Kit"
+          class="clean-input"
+          required>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Description</label>
+        <textarea
+          [(ngModel)]="description"
+          name="description"
+          placeholder="Describe your product..."
+          rows="6"
+          class="clean-textarea"
+          required></textarea>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Category</label>
+        <input
+          [(ngModel)]="category"
+          name="category"
+          type="text"
+          placeholder="e.g., Templates, Icons, Fonts"
+          class="clean-input">
+      </div>
+
+      <ion-row>
+        <ion-col size="6">
+          <div class="input-wrapper">
+            <label class="input-label">Price ($)</label>
+            <input
+              [(ngModel)]="price"
+              name="price"
+              type="number"
+              placeholder="29"
+              min="0"
+              class="clean-input"
+              required>
+          </div>
+        </ion-col>
+        <ion-col size="6">
+          <div class="input-wrapper">
+            <label class="input-label">Version</label>
+            <input
+              [(ngModel)]="version"
+              name="version"
+              type="text"
+              placeholder="1.0.0"
+              class="clean-input">
+          </div>
+        </ion-col>
+      </ion-row>
+
+      <div class="input-wrapper">
+        <label class="input-label">License</label>
+        <input
+          [(ngModel)]="license"
+          name="license"
+          type="text"
+          placeholder="e.g., MIT, Standard License"
+          class="clean-input">
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Tags (comma separated)</label>
+        <input
+          [(ngModel)]="tags"
+          name="tags"
+          type="text"
+          placeholder="e.g., ui, design, web"
+          class="clean-input">
+      </div>
+
+      <!-- File Upload -->
+      <div class="input-wrapper">
+        <label class="input-label">Product File</label>
+        <div class="file-upload-area" (click)="fileInput.click()">
+          <input #fileInput type="file" hidden (change)="onFileSelected($event)">
+          <div class="file-upload-placeholder" *ngIf="!selectedFileName">
+            <ion-icon name="cloud-upload-outline"></ion-icon>
+            <span>Tap to upload your digital file</span>
+            <span class="file-hint">ZIP, PDF, MP3, MP4, or any file format</span>
+          </div>
+          <div class="file-selected" *ngIf="selectedFileName">
+            <ion-icon name="document-outline"></ion-icon>
+            <span class="file-name">{{ selectedFileName }}</span>
+            <ion-icon name="checkmark-circle" color="success"></ion-icon>
+          </div>
+        </div>
+        <p class="upload-note" *ngIf="!isEditing">File will be pending admin approval before publication</p>
+      </div>
+
+      <button
+        type="submit"
+        class="auth-button"
+        [disabled]="isSaving">
+        <span *ngIf="isSaving" class="spinner"></span>
+        {{ isSaving ? 'Uploading...' : (isEditing ? 'Update Product' : 'Upload Product') }}
+      </button>
+    </form>
+  </div>
+</ion-content>

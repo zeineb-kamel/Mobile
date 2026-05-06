@@ -1,0 +1,114 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/freelancers"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Freelancer Profile</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ng-container *ngIf="!isLoading && freelancer">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="avatar-circle">{{ getInitial(freelancer.full_name) }}</div>
+      <h1>{{ freelancer.full_name }}</h1>
+      <p class="role-tag">{{ freelancer.role | titlecase }}</p>
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-number">{{ freelancerGigs.length }}</span>
+          <span class="stat-label">Gigs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">{{ dealsCount || 0 }}</span>
+          <span class="stat-label">Deals</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">0</span>
+          <span class="stat-label">Reviews</span>
+        </div>
+      </div>
+      <div class="action-buttons" *ngIf="!isOwnProfile">
+        <ion-button fill="outline" size="small" (click)="contactFreelancer()">
+          <ion-icon slot="start" name="chatbubble"></ion-icon>
+          Contact Me
+        </ion-button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs-section">
+      <ion-segment [(ngModel)]="activeTab" (ionChange)="segmentChanged($event)">
+        <ion-segment-button value="about">
+          <ion-label>About</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="gigs">
+          <ion-label>Gigs ({{ freelancerGigs.length }})</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="reviews">
+          <ion-label>Reviews</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+
+      <!-- About Tab -->
+      <div class="tab-content" *ngIf="activeTab === 'about'">
+        <div class="info-card">
+          <h3>Bio</h3>
+          <p>{{ freelancer.bio || 'No bio added yet.' }}</p>
+        </div>
+        <div class="info-card">
+          <h3>Skills</h3>
+          <div class="skills-row" *ngIf="freelancer.skills?.length">
+            <span class="skill-chip" *ngFor="let skill of freelancer.skills">{{ skill }}</span>
+          </div>
+          <p *ngIf="!freelancer.skills?.length" class="text-muted">No skills listed yet.</p>
+        </div>
+        <div class="info-card">
+          <h3>Contact</h3>
+          <p>{{ freelancer.email }}</p>
+          <p *ngIf="freelancer.phone">{{ freelancer.phone }}</p>
+        </div>
+        <div class="info-card">
+          <h3>Member Since</h3>
+          <p>{{ freelancer.created_at | date: 'MMMM yyyy' }}</p>
+        </div>
+      </div>
+
+      <!-- Gigs Tab -->
+      <div class="tab-content" *ngIf="activeTab === 'gigs'">
+        <ion-list lines="none" *ngIf="freelancerGigs.length > 0">
+          <ion-card *ngFor="let gig of freelancerGigs" button (click)="navigateToGig(gig._id)" class="gig-card">
+            <ion-card-header>
+              <ion-card-title>{{ gig.title }}</ion-card-title>
+              <ion-card-subtitle color="primary">${{ gig.price }}</ion-card-subtitle>
+            </ion-card-header>
+            <ion-card-content>
+              <p>{{ gig.description | slice:0:100 }}</p>
+              <div class="tags-row" *ngIf="gig.tags?.length">
+                <span class="tag" *ngFor="let tag of gig.tags.slice(0,3)">{{ tag }}</span>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-list>
+        <div class="empty-state" *ngIf="freelancerGigs.length === 0">
+          <ion-icon name="briefcase-outline"></ion-icon>
+          <h3>No Gigs Yet</h3>
+        </div>
+      </div>
+
+      <!-- Reviews Tab -->
+      <div class="tab-content" *ngIf="activeTab === 'reviews'">
+        <div class="empty-state">
+          <ion-icon name="star-outline"></ion-icon>
+          <h3>No Reviews Yet</h3>
+          <p>Reviews will appear once deals are completed</p>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>

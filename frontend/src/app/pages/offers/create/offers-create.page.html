@@ -1,0 +1,72 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/offers"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Create Offer</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="form-container">
+    <div class="form-header">
+      <h1>Post a New Offer</h1>
+      <p>Find the perfect freelancer for your project</p>
+    </div>
+
+    <form (ngSubmit)="createOffer()">
+      <div class="input-wrapper">
+        <label class="input-label">Title</label>
+        <input
+          [(ngModel)]="title"
+          name="title"
+          type="text"
+          placeholder="e.g., Need a React developer for e-commerce site"
+          class="clean-input"
+          required>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Description</label>
+        <textarea
+          [(ngModel)]="description"
+          name="description"
+          placeholder="Describe your project requirements..."
+          rows="6"
+          class="clean-textarea"
+          required></textarea>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Budget ($)</label>
+        <input
+          [(ngModel)]="budget"
+          name="budget"
+          type="number"
+          placeholder="Enter your budget"
+          min="0"
+          class="clean-input"
+          required>
+      </div>
+
+      <div class="input-wrapper">
+        <label class="input-label">Deadline</label>
+        <input
+          [(ngModel)]="deadline"
+          name="deadline"
+          type="date"
+          class="clean-input"
+          required>
+      </div>
+
+      <ion-button
+        expand="block"
+        type="submit"
+        class="save-button"
+        [disabled]="isSaving">
+        <ion-spinner *ngIf="isSaving" slot="start" name="crescent"></ion-spinner>
+        {{ isSaving ? 'Creating...' : 'Create Offer' }}
+      </ion-button>
+    </form>
+  </div>
+</ion-content>

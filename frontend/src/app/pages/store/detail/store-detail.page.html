@@ -1,0 +1,79 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/store"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Product Details</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ng-container *ngIf="!isLoading && product">
+    <!-- Product Image -->
+    <div class="product-image">
+      <ion-icon name="document-text"></ion-icon>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-content">
+      <div class="product-header">
+        <h1>{{ product.title }}</h1>
+        <div class="price-tag">${{ product.price }}</div>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-item">
+          <ion-icon name="person" color="primary"></ion-icon>
+          {{ product.seller_name || 'Seller' }}
+        </span>
+        <span class="meta-item">
+          <ion-icon name="flag" color="primary"></ion-icon>
+          v{{ product.version }}
+        </span>
+      </div>
+
+      <div class="info-section">
+        <h3>Description</h3>
+        <p>{{ product.description }}</p>
+      </div>
+
+      <div class="info-section">
+        <h3>License</h3>
+        <p>{{ product.license || 'Standard License' }}</p>
+      </div>
+
+      <div class="info-section" *ngIf="product.tags?.length">
+        <h3>Tags</h3>
+        <div class="tags-row">
+          <ion-chip *ngFor="let tag of product.tags" color="primary" outline="true" size="small">
+            <ion-label>{{ tag }}</ion-label>
+          </ion-chip>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons" *ngIf="!isOwnProduct">
+        <ion-button expand="block" class="buy-button" *ngIf="!hasPurchased" (click)="buyProduct()">
+          <ion-icon slot="start" name="cart"></ion-icon>
+          {{ isLoggedIn ? 'Buy Now' : 'Login to Buy' }}
+        </ion-button>
+        <ion-button expand="block" color="success" *ngIf="hasPurchased" (click)="downloadProduct()">
+          <ion-icon slot="start" name="download"></ion-icon>
+          Download Now
+        </ion-button>
+        <ion-button expand="block" fill="outline" color="primary" (click)="contactSeller()">
+          <ion-icon slot="start" name="chatbubble"></ion-icon>
+          Contact Seller
+        </ion-button>
+      </div>
+      <div class="owned-badge" *ngIf="isOwnProduct">
+        <ion-badge color="success">Your Product</ion-badge>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>

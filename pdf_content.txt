@@ -1,0 +1,74 @@
+Ministère de l’Enseignement Supérieur et de la Recherche Scientifique
+Université de Tunis, École nationale supérieure d'ingénieurs de Tunis (ENSIT)
+Mini Projet : Dev Mobile Hybride
+Date de remise : 06 mai 2026
+Section : 2GInfo
+Énoncé: Mini-Projet FreelanceHub
+1. Objectif :
+Créer une application mobile hybride avec Ionic et un backend Flask + MongoDB, inspirée
+des plateformes de freelancing (Fiverr, Upwork), avec une fonctionnalité innovante : un Store
+pour vendre des produits numériques (starter kits, plans d’architecture, modèles IA, code
+source, etc…).
+2. Durée :
+3 mois → 6 sprints (2 semaines chacun)
+Méthode : Agile Scrum
+Livrables : Figma (design) + APK (Android Package Kit)
+3. Fonctionnalités principales
+a. Authentification & Rôles
+o Inscription / Connexion avec choix du rôle : Freelancer, Client, Admin.
+o Gestion des statuts : actif, en attente, bloqué.
+b. Profil Freelancer
+o Bio, compétences, upload CV (PDF), portfolio.
+o Statut : draft → pending → approved/rejected (validation par Admin).
+c. Services (Gigs: Services proposés par les freelancers)
+o Freelancer crée des services (titre, description, prix, tags).
+o Validation par Admin avant publication.
+d. Offres & Propositions
+o Client publie des Offres (Projets) avec budget et délais.
+o Freelancer répond avec Proposals (montant + message).
+e. Messagerie
+o Chat simple entre client et freelancer.
+f. Store (Produits numériques)
+o Liste des produits (starter kits, plans, modèles IA, code source, etc…).
+--- PAGE BREAK ---
+o Fiche produit : version, licence, prix.
+o Achat simulé + téléchargement (Capacitor Filesystem).
+g. Admin
+o Dashboard : validation Freelancers, Gigs, Produits.
+o Gestion catégories/tags, modération signalements.
+4. Technologies
+• Front-end : Ionic (Angular)
+• Backend : Flask (API REST)
+• Base de données : MongoDB
+• Plugins : Capacitor (pour le téléchargement)
+5. Étapes du projet
+Sprint 1
+• Analyse des besoins, définition des rôles.
+• Wireframes Figma : Auth, Profil Freelancer, Gigs, Messages.
+• Schéma de navigation + modèle de données.
+Sprint 2
+• Maquettes haute-fidélité (Figma).
+• Authentification (rôles) + Profil Freelancer (CV upload simulé).
+Sprint 3
+• CRUD Gigs + validation Admin.
+• Messagerie simple.
+• Livrable : MVP (Minimum Viable Product)
+Sprint 4
+• Wireframes (schéma visuel simplifié) + maquettes pour Offres/Proposals et Store.
+Sprint 5
+• Intégration Store : liste, fiche produit, achat simulé, téléchargement.
+Sprint 6
+• Admin avancé (produits, offres, stats).
+• Optimisation UX + APK final.
+--- PAGE BREAK ---
+6. Livrables attendus
+• Figma : wireframes + maquettes + prototype interactif.
+• APK : MVP (fin Sprint 3) + version finale (fin Sprint 6).
+• Documentation : architecture, modèles de données, plan de sprints.
+7. Critères d’évaluation (Évaluation Continue)
+• Qualité du design (Figma).
+• Respect des fonctionnalités MVP.
+• Intégration du Store et des Offres.
+• Documentation complète.
+• Accessibilité et UX.
+--- PAGE BREAK ---

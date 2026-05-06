@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# Environment
+.env
+*.local
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.vscode/
+
+# Uploads (runtime data, keep folder)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Android build
+frontend/android/.gradle/
+frontend/android/build/
+frontend/android/app/build/
+frontend/android/app/release/
+frontend/android/captures/
+frontend/android/local.properties
+frontend/android/gradle/wrapper/gradle-wrapper.jar
+
+# Node
+frontend/node_modules/
+frontend/.angular/
+
+# Capacitor sync
+frontend/android/app/src/main/assets/public/
+
+# OS
+Thumbs.db
+.DS_Store
+*.log

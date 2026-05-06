@@ -1,0 +1,202 @@
+.progress-bar-container {
+  margin-bottom: 32px;
+  text-align: center;
+
+  .progress-bar {
+    height: 6px;
+    background: linear-gradient(90deg, #7C3AED, #8B5CF6);
+    border-radius: 3px;
+    transition: width .4s ease;
+    margin-bottom: 8px;
+  }
+
+  .step-indicator {
+    font-family: var(--ion-heading-font);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+}
+
+.step-content {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 8px 0;
+
+  h1 { font: 700 28px var(--ion-heading-font); color: var(--ion-color-dark); text-align: center; margin: 0 0 8px; }
+  h2 { font: 700 24px var(--ion-heading-font); color: var(--ion-color-dark); margin: 0 0 6px; }
+  > p { color: var(--ion-color-medium); font-size: 15px; margin: 0 0 28px; }
+}
+
+.welcome-icon {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+  color: #fff;
+  font: 700 36px var(--ion-heading-font);
+  display: flex; align-items: center; justify-content: center;
+  margin: 40px auto 24px;
+}
+
+.continue-btn, .submit-btn {
+  --background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+  --border-radius: 12px;
+  --box-shadow: none;
+  height: 52px;
+  font: 600 16px var(--ion-heading-font);
+  letter-spacing: .5px;
+}
+
+.submit-btn { margin-bottom: 12px; }
+
+.photo-upload {
+  text-align: center;
+  margin: 32px 0;
+
+  .photo-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: #F3E8FF;
+    border: 3px dashed #C4B5FD;
+    color: #7C3AED;
+    font: 700 32px var(--ion-heading-font);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+  }
+
+  p { color: var(--ion-color-medium); font-size: 13px; margin: 0; }
+}
+
+.skills-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+
+  .clean-input { flex: 1; }
+
+  ion-button {
+    --border-radius: 12px;
+    --border-color: #7C3AED;
+    --color: #7C3AED;
+    font-weight: 600;
+    font-size: 13px;
+    height: auto;
+    min-height: 48px;
+  }
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #F3E8FF;
+  color: #6D28D9;
+  border-radius: 20px;
+  font: 600 13px var(--ion-heading-font);
+}
+
+.remove-skill {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  color: #8B5CF6;
+  line-height: 1;
+  &:hover { color: #6D28D9; }
+}
+
+.upload-area {
+  border: 2px dashed #C4B5FD;
+  border-radius: 16px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .2s;
+  margin-bottom: 12px;
+
+  &:hover { border-color: #7C3AED; background: rgba(124,58,237,.02); }
+
+  .upload-icon { font-size: 48px; color: #7C3AED; margin-bottom: 12px; }
+  p { color: var(--ion-color-medium); font-size: 14px; margin: 0; }
+  .uploaded-file { color: #7C3AED; font-weight: 600; font-size: 14px; }
+}
+
+.skip-text { text-align: center;
+  ion-button { --color: var(--ion-color-medium); font-size: 13px; }
+}
+
+.review-card {
+  background: #FAF5FF;
+  border: 1px solid #E9D5FF;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.review-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 10px 0;
+  border-bottom: 1px solid #E9D5FF;
+
+  &:last-child { border-bottom: none; }
+
+  .review-label {
+    font: 600 12px var(--ion-heading-font);
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    min-width: 80px;
+  }
+
+  .review-value {
+    font-size: 14px;
+    color: #4C1D95;
+    text-align: right;
+    word-break: break-word;
+    max-width: 260px;
+  }
+}
+
+.submit-note {
+  text-align: center;
+  color: var(--ion-color-medium);
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.nav-buttons {
+  max-width: 400px;
+  margin: 32px auto 0;
+  display: flex;
+  gap: 12px;
+
+  .back-btn {
+    flex: 1;
+    --border-color: #E9D5FF;
+    --color: #7C3AED;
+    --border-radius: 12px;
+    height: 48px;
+    font: 600 16px var(--ion-heading-font);
+  }
+
+  .next-btn {
+    flex: 1;
+    --background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+    --border-radius: 12px;
+    --box-shadow: none;
+    height: 48px;
+    font: 600 16px var(--ion-heading-font);
+  }
+}

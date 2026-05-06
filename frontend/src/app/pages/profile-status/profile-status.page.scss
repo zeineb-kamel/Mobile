@@ -1,0 +1,165 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+
+  p {
+    margin-top: 16px;
+    color: var(--ion-color-medium);
+    font-size: 14px;
+  }
+}
+
+.status-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70vh;
+}
+
+.status-card {
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+  padding: 32px 24px;
+
+  h1 {
+    font-family: var(--ion-heading-font, inherit);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ion-color-dark);
+    margin: 20px 0 12px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 24px;
+  }
+}
+
+.status-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+
+  ion-icon {
+    font-size: 40px;
+  }
+}
+
+.pending-icon {
+  background: rgba(255, 165, 0, 0.1);
+  ion-icon { color: #FF8C00; }
+}
+
+.approved-icon {
+  background: rgba(34, 197, 94, 0.1);
+  ion-icon { color: #22C55E; }
+}
+
+.rejected-icon {
+  background: rgba(239, 68, 68, 0.1);
+  ion-icon { color: #EF4444; }
+}
+
+.blocked-icon {
+  background: rgba(107, 114, 128, 0.1);
+  ion-icon { color: #6B7280; }
+}
+
+/* Status Timeline */
+.status-timeline {
+  position: relative;
+  padding: 16px 0 24px;
+  text-align: left;
+  max-width: 240px;
+  margin: 0 auto;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: var(--ion-color-light-shade);
+  }
+}
+
+.timeline-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  position: relative;
+
+  .timeline-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ion-color-light-shade);
+    border: 2px solid var(--ion-color-medium);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  span {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+  }
+
+  &.completed {
+    .timeline-dot {
+      background: #22C55E;
+      border-color: #22C55E;
+    }
+    span {
+      color: #22C55E;
+      font-weight: 600;
+    }
+  }
+
+  &.active {
+    .timeline-dot {
+      background: #FF8C00;
+      border-color: #FF8C00;
+      box-shadow: 0 0 0 4px rgba(255, 165, 0, 0.2);
+      animation: pulse 2s infinite;
+    }
+    span {
+      color: #FF8C00;
+      font-weight: 600;
+    }
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 165, 0, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(255, 165, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 165, 0, 0); }
+}
+
+/* Buttons */
+.check-btn {
+  margin-top: 8px;
+  --border-color: var(--ion-color-medium);
+  --color: var(--ion-color-medium);
+}
+
+.get-started-btn {
+  --background: #22C55E;
+  --background-activated: #16A34A;
+}
+
+.resubmit-btn {
+  --background: #EF4444;
+  --background-activated: #DC2626;
+}

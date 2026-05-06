@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Freelancers</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchQuery"
+      placeholder="Search by name or skill..."
+      (ionInput)="filterFreelancers($event)"
+      animated>
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <div class="freelancers-grid" *ngIf="!isLoading">
+    <ion-card
+      *ngFor="let freelancer of filteredFreelancers"
+      button
+      (click)="viewProfile(freelancer._id)"
+      class="freelancer-card">
+      <div class="card-header">
+        <div class="avatar-circle">{{ getInitial(freelancer.full_name) }}</div>
+        <div class="freelancer-meta">
+          <h2>{{ freelancer.full_name }}</h2>
+          <span class="status-dot" [class.active]="freelancer.status === 'active'">
+            {{ freelancer.status }}
+          </span>
+        </div>
+      </div>
+      <ion-card-content>
+        <p class="bio-text" *ngIf="freelancer.bio">
+          {{ freelancer.bio | slice:0:80 }}{{ freelancer.bio.length > 80 ? '...' : '' }}
+        </p>
+        <div class="skills-row" *ngIf="freelancer.skills?.length">
+          <span class="skill-chip" *ngFor="let skill of freelancer.skills.slice(0, 4)">{{ skill }}</span>
+          <span class="more-skills" *ngIf="freelancer.skills.length > 4">+{{ freelancer.skills.length - 4 }}</span>
+        </div>
+        <div class="card-actions">
+          <ion-button fill="clear" color="primary" size="small" (click)="contactFreelancer(freelancer._id, $event)">
+            <ion-icon slot="start" name="chatbubble"></ion-icon>
+            Contact
+          </ion-button>
+          <ion-button fill="clear" color="medium" size="small" (click)="viewProfile(freelancer._id)">
+            View Profile
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredFreelancers.length === 0">
+    <ion-icon name="people-outline"></ion-icon>
+    <h3>No Freelancers Found</h3>
+    <p>Try adjusting your search criteria</p>
+  </div>
+</ion-content>

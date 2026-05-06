@@ -1,0 +1,75 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <!-- Sidebar Menu -->
+    <ion-menu contentId="main-content" type="overlay">
+      <ion-header>
+        <ion-toolbar color="primary">
+          <ion-title>FreelanceHub</ion-title>
+          <ion-buttons slot="end" *ngIf="isLoggedIn">
+            <div class="role-badge-header">
+              <span class="role-text">{{ userRoleLabel }}</span>
+            </div>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <!-- Profile Card -->
+        <div class="profile-card" *ngIf="isLoggedIn">
+          <div class="avatar-circle">{{ userInitial }}</div>
+          <div class="profile-info">
+            <div class="profile-name">{{ userName }}</div>
+            <span class="role-badge" [ngClass]="'role-badge-' + userRole">{{ userRoleLabel }}</span>
+          </div>
+        </div>
+        <ion-list lines="none" *ngIf="isLoggedIn">
+          <ion-list-header>
+            <ion-label>Navigation</ion-label>
+          </ion-list-header>
+          <ion-menu-toggle auto-hide="false" *ngFor="let page of currentPages">
+            <ion-item button (click)="navigateTo(page.url)" detail="false">
+              <ion-icon slot="start" [name]="page.icon"></ion-icon>
+              <ion-label>{{ page.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+        <ion-list lines="none" class="menu-footer">
+          <ion-item *ngIf="!isLoggedIn" button (click)="navigateTo('/login')" detail="false">
+            <ion-icon slot="start" name="log-in"></ion-icon>
+            <ion-label>Login</ion-label>
+          </ion-item>
+          <ion-item *ngIf="!isLoggedIn" button (click)="navigateTo('/register')" detail="false">
+            <ion-icon slot="start" name="person-add"></ion-icon>
+            <ion-label>Register</ion-label>
+          </ion-item>
+          <ion-item *ngIf="isLoggedIn" button (click)="logout()" detail="false">
+            <ion-icon slot="start" name="log-out"></ion-icon>
+            <ion-label>Logout</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <!-- Main Content (pages load here) -->
+    <div id="main-content" class="ion-page" style="display:flex;flex-direction:column;height:100%">
+      <ion-router-outlet style="flex:1"></ion-router-outlet>
+
+      <!-- Bottom Navigation (max 5 items) -->
+      <div class="bottom-nav" *ngIf="isLoggedIn">
+        <a class="nav-btn" *ngFor="let item of navItems" (click)="navigateTo(item.url)">
+          <ion-icon [name]="item.icon"></ion-icon>
+          <span>{{ item.title }}</span>
+        </a>
+      </div>
+      <div class="bottom-nav" *ngIf="!isLoggedIn">
+        <a class="nav-btn" (click)="navigateTo('/login')">
+          <ion-icon name="log-in"></ion-icon>
+          <span>Login</span>
+        </a>
+        <a class="nav-btn" (click)="navigateTo('/register')">
+          <ion-icon name="person-add"></ion-icon>
+          <span>Register</span>
+        </a>
+      </div>
+    </div>
+  </ion-split-pane>
+</ion-app>

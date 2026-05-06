@@ -1,0 +1,51 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/messages"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ otherUserName || 'Chat' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="chat-content">
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <div class="message-container" #messageContainer *ngIf="!isLoading">
+    <div class="empty-state" *ngIf="messages.length === 0">
+      <ion-icon name="chatbubble-outline"></ion-icon>
+      <h3>Start a Conversation</h3>
+      <p>Send a message to {{ otherUserName || 'this user' }}</p>
+    </div>
+
+    <div
+      *ngFor="let message of messages"
+      class="message-row"
+      [class.own]="isOwnMessage(message.sender_id)">
+      <div class="message-bubble">
+        <p>{{ message.content }}</p>
+        <span class="message-time">{{ message.created_at | date:'shortTime' }}</span>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Fixed bottom input bar (no ion-footer/ion-toolbar to avoid layout bugs) -->
+<div class="chat-input-bar">
+  <div class="input-wrapper-row">
+    <input
+      [(ngModel)]="newMessage"
+      name="newMessage"
+      placeholder="Type a message..."
+      class="chat-input"
+      (keyup.enter)="sendMessage()"
+      (input)="onInputChange()">
+    <button
+      class="send-btn"
+      (click)="sendMessage()"
+      [disabled]="!newMessage.trim() || isSending">
+      <ion-icon name="send" color="primary"></ion-icon>
+    </button>
+  </div>
+</div>

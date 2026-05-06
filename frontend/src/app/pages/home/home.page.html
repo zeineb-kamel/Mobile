@@ -1,0 +1,356 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>FreelanceHub</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Admin Dashboard -->
+  <ng-container *ngIf="userRole === 'admin'">
+    <div class="admin-dashboard">
+      <h1>Admin Dashboard</h1>
+      <ion-row>
+        <ion-col size="12" size-md="4">
+          <ion-card class="stat-card" button (click)="navigateTo('/gigs')">
+            <ion-card-content>
+              <div class="stat-icon"><ion-icon name="briefcase" color="primary"></ion-icon></div>
+              <h2>{{ stats.totalGigs || 0 }}</h2>
+              <p>Total Gigs</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="12" size-md="4">
+          <ion-card class="stat-card" button (click)="navigateTo('/admin/users')">
+            <ion-card-content>
+              <div class="stat-icon"><ion-icon name="people" color="success"></ion-icon></div>
+              <h2>{{ stats.totalUsers || 0 }}</h2>
+              <p>Total Users</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="12" size-md="4">
+          <ion-card class="stat-card" button (click)="navigateTo('/offers')">
+            <ion-card-content>
+              <div class="stat-icon"><ion-icon name="pricetag" color="tertiary"></ion-icon></div>
+              <h2>{{ stats.totalOffers || 0 }}</h2>
+              <p>Total Offers</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </div>
+
+    <div class="section-header">
+      <h2>Pending Gigs</h2>
+      <ion-button fill="clear" routerLink="/gigs" size="small">View All</ion-button>
+    </div>
+    <div class="loading-container" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+    <ion-list lines="none" *ngIf="!isLoading">
+      <ion-card *ngFor="let gig of featuredGigs" button (click)="viewGigDetail(gig._id)">
+        <ion-card-header>
+          <ion-card-title>{{ gig.title }}</ion-card-title>
+          <ion-badge color="warning">Pending</ion-badge>
+        </ion-card-header>
+      </ion-card>
+      <div class="empty-state" *ngIf="featuredGigs.length === 0">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <h3>No Pending Gigs</h3>
+        <p>All gigs have been reviewed</p>
+      </div>
+    </ion-list>
+  </ng-container>
+
+  <!-- Freelancer Dashboard -->
+  <ng-container *ngIf="userRole === 'freelancer'">
+    <div class="dashboard-header">
+      <h1>Welcome back, {{ userName || 'Freelancer' }}!</h1>
+      <p class="dashboard-subtitle">Here's what's happening with your freelance business</p>
+    </div>
+    <div class="loading-container" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+    <div *ngIf="!isLoading">
+      <!-- Quick Stats -->
+      <ion-row class="stats-row">
+        <ion-col size="6">
+          <ion-card class="stat-card" button (click)="navigateTo('/gigs')">
+            <ion-card-content>
+              <div class="stat-number">{{ stats.totalGigs || 0 }}</div>
+              <div class="stat-label">
+                <ion-icon name="briefcase-outline"></ion-icon>
+                <span>Gigs Created</span>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="stat-card" button (click)="navigateTo('/proposals')">
+            <ion-card-content>
+              <div class="stat-number">{{ stats.totalProposals || 0 }}</div>
+              <div class="stat-label">
+                <ion-icon name="send-outline"></ion-icon>
+                <span>Proposals Sent</span>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <ion-row>
+          <ion-col size="4">
+            <ion-card class="action-card" button (click)="navigateTo('/gigs/manage/create')">
+              <ion-card-content>
+                <ion-icon name="add-circle-outline" color="primary"></ion-icon>
+                <span>Create Gig</span>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="4">
+            <ion-card class="action-card" button (click)="navigateTo('/offers')">
+              <ion-card-content>
+                <ion-icon name="search-outline" color="success"></ion-icon>
+                <span>Browse Offers</span>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="4">
+            <ion-card class="action-card" button (click)="navigateTo('/store/manage/create')">
+              <ion-card-content>
+                <ion-icon name="cart-outline" color="tertiary"></ion-icon>
+                <span>Sell Product</span>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </div>
+
+      <!-- Recent Gigs -->
+      <div class="featured-gigs">
+        <div class="section-header">
+          <h2>My Gigs</h2>
+          <ion-button fill="clear" routerLink="/gigs" size="small">
+            View All
+            <ion-icon slot="end" name="arrow-forward"></ion-icon>
+          </ion-button>
+        </div>
+        <ion-list lines="none" *ngIf="myGigs.length > 0">
+          <ion-card *ngFor="let gig of myGigs" button (click)="viewGigDetail(gig._id)">
+            <ion-card-header>
+              <ion-card-title>{{ gig.title }}</ion-card-title>
+              <ion-card-subtitle>
+                <ion-text color="primary">${{ gig.price }}</ion-text>
+              </ion-card-subtitle>
+              <ion-badge slot="end" [color]="getStatusBadgeColor(gig.status)">
+                {{ gig.status }}
+              </ion-badge>
+            </ion-card-header>
+            <ion-card-content *ngIf="gig.description">
+              <p class="gig-description">{{ gig.description | slice:0:80 }}{{ gig.description.length > 80 ? '...' : '' }}</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-list>
+        <div class="empty-state" *ngIf="myGigs.length === 0">
+          <ion-icon name="briefcase-outline"></ion-icon>
+          <h3>No Gigs Yet</h3>
+          <p>Create your first gig to start offering your services</p>
+          <ion-button fill="outline" routerLink="/gigs/manage/create">Create Gig</ion-button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Client Dashboard -->
+  <ng-container *ngIf="userRole === 'client'">
+    <div class="dashboard-header">
+      <h1>Welcome back, {{ userName || 'Client' }}!</h1>
+      <p class="dashboard-subtitle">Manage your projects and find the right talent</p>
+    </div>
+    <div class="loading-container" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+    <div *ngIf="!isLoading">
+      <!-- Quick Stats -->
+      <ion-row class="stats-row">
+        <ion-col size="6">
+          <ion-card class="stat-card" button (click)="navigateTo('/offers')">
+            <ion-card-content>
+              <div class="stat-number">{{ stats.totalOffers || 0 }}</div>
+              <div class="stat-label">
+                <ion-icon name="pricetag-outline"></ion-icon>
+                <span>Offers Posted</span>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="stat-card" button (click)="navigateTo('/freelancers')">
+            <ion-card-content>
+              <div class="stat-number">0</div>
+              <div class="stat-label">
+                <ion-icon name="people-outline"></ion-icon>
+                <span>Freelancers Hired</span>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+
+      <!-- Quick Actions -->
+      <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <ion-row>
+          <ion-col size="6">
+            <ion-card class="action-card" button (click)="navigateTo('/offers/create/new')">
+              <ion-card-content>
+                <ion-icon name="add-circle-outline" color="primary"></ion-icon>
+                <span>Post an Offer</span>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="6">
+            <ion-card class="action-card" button (click)="navigateTo('/gigs')">
+              <ion-card-content>
+                <ion-icon name="search-outline" color="success"></ion-icon>
+                <span>Browse Gigs</span>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </div>
+
+      <!-- My Offers -->
+      <div class="section-header">
+        <h2>My Offers</h2>
+        <ion-button fill="clear" routerLink="/offers" size="small">
+          View All
+          <ion-icon slot="end" name="arrow-forward"></ion-icon>
+        </ion-button>
+      </div>
+      <ion-list lines="none" *ngIf="recentOffers.length > 0">
+        <ion-card *ngFor="let offer of recentOffers" button (click)="navigateTo('/offers/' + offer._id)">
+          <ion-card-header>
+            <ion-card-title>{{ offer.title }}</ion-card-title>
+            <ion-card-subtitle>Budget: ${{ offer.budget }}</ion-card-subtitle>
+          </ion-card-header>
+        </ion-card>
+      </ion-list>
+      <div class="empty-state" *ngIf="recentOffers.length === 0">
+        <ion-icon name="pricetag-outline"></ion-icon>
+        <h3>No Offers Yet</h3>
+        <p>Post your first project offer to find the right freelancer</p>
+        <ion-button fill="outline" routerLink="/offers/create/new">Create Offer</ion-button>
+      </div>
+    </div>
+  </ng-container>
+
+  <!-- Guest Hero Section -->
+  <ng-container *ngIf="!isLoggedIn">
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1>Find Your Perfect<br/><span class="text-primary">Freelance Match</span></h1>
+        <p>Connect with top freelancers or find your next project opportunity</p>
+        <ion-searchbar
+          [(ngModel)]="searchQuery"
+          placeholder="Search gigs, skills, or freelancers..."
+          (ionInput)="onSearch()"
+          animated
+          class="hero-search"
+          debounce="500">
+        </ion-searchbar>
+      </div>
+    </div>
+
+    <!-- CTA Cards -->
+    <div class="cta-section">
+      <ion-row>
+        <ion-col size="12" size-md="4">
+          <ion-card class="cta-card" button (click)="navigateTo('/freelancers')">
+            <ion-card-content>
+              <div class="cta-icon">
+                <ion-icon name="people" color="primary"></ion-icon>
+              </div>
+              <h3>Find Freelancers</h3>
+              <p>Browse talented professionals</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="12" size-md="4">
+          <ion-card class="cta-card" button (click)="navigateTo('/offers')">
+            <ion-card-content>
+              <div class="cta-icon">
+                <ion-icon name="briefcase" color="success"></ion-icon>
+              </div>
+              <h3>Post a Project</h3>
+              <p>Find the right talent for your project</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="12" size-md="4">
+          <ion-card class="cta-card" button (click)="navigateTo('/gigs')">
+            <ion-card-content>
+              <div class="cta-icon">
+                <ion-icon name="rocket" color="tertiary"></ion-icon>
+              </div>
+              <h3>Browse Gigs</h3>
+              <p>Explore available services</p>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </div>
+
+    <!-- Featured Gigs -->
+    <div class="section-header">
+      <h2>Featured Gigs</h2>
+      <ion-button fill="clear" routerLink="/gigs" size="small">
+        View All
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </div>
+
+    <div class="loading-container" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+    </div>
+
+    <div class="featured-gigs" *ngIf="!isLoading">
+      <ion-list lines="none" *ngIf="featuredGigs.length > 0">
+        <ion-card *ngFor="let gig of featuredGigs" button (click)="viewGigDetail(gig._id)">
+          <ion-card-header>
+            <ion-card-title>{{ gig.title }}</ion-card-title>
+            <ion-card-subtitle>
+              <ion-text color="primary">${{ gig.price }}</ion-text>
+              <span class="freelancer-name" *ngIf="gig.freelancer_name"> — {{ gig.freelancer_name }}</span>
+            </ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="gig-description">{{ gig.description | slice:0:100 }}{{ gig.description.length > 100 ? '...' : '' }}</p>
+            <div class="tags-row" *ngIf="gig.tags?.length">
+              <ion-chip *ngFor="let tag of gig.tags.slice(0, 3)" color="primary" outline="true">
+                <ion-label>{{ tag }}</ion-label>
+              </ion-chip>
+              <ion-chip *ngIf="gig.tags.length > 3" color="medium">
+                <ion-label>+{{ gig.tags.length - 3 }}</ion-label>
+              </ion-chip>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-list>
+
+      <div class="empty-state" *ngIf="featuredGigs.length === 0">
+        <ion-icon name="briefcase-outline"></ion-icon>
+        <h3>No Gigs Yet</h3>
+        <p>Be the first to create a gig!</p>
+        <ion-button fill="outline" routerLink="/gigs/manage/create">Create Gig</ion-button>
+      </div>
+    </div>
+  </ng-container>
+</ion-content>

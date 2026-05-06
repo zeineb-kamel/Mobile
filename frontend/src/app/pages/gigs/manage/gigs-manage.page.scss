@@ -1,0 +1,45 @@
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+.form-header {
+  margin-bottom: 32px;
+
+  h1 {
+    font-family: var(--ion-heading-font);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--ion-color-dark);
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    font-size: 15px;
+    margin: 0;
+  }
+}
+
+.input-item {
+  --background: white;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  border: 2px solid #E9D5FF;
+  border-radius: 14px;
+  margin-bottom: 20px;
+
+  ion-icon {
+    font-size: 20px;
+    margin-right: 8px;
+  }
+}
+
+.save-button {
+  margin-top: 24px;
+  height: 52px;
+  --background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+  font-size: 16px;
+  letter-spacing: 0.5px;
+}

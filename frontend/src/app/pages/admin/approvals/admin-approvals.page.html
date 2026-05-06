@@ -1,0 +1,126 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Approvals</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="segments-section">
+    <ion-segment [(ngModel)]="activeTab" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="gigs">
+        <ion-label>Gigs ({{ pendingGigs.length }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="products">
+        <ion-label>Products ({{ pendingProducts.length }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="users">
+        <ion-label>Users ({{ pendingUsers.length }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </div>
+
+  <!-- Gigs Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'gigs'">
+    <div class="loading-container" *ngIf="isLoadingGigs"><ion-spinner name="crescent"></ion-spinner></div>
+
+    <ion-list lines="none" *ngIf="!isLoadingGigs">
+      <ion-card *ngFor="let gig of pendingGigs" class="approval-card">
+        <ion-card-header>
+          <ion-card-title>{{ gig.title }}</ion-card-title>
+          <ion-card-subtitle>${{ gig.price }} • {{ gig.freelancer_name || 'Unknown' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ gig.description | slice:0:100 }}</p>
+          <div class="approval-actions">
+            <ion-button fill="outline" color="success" size="small" (click)="approveGig(gig._id)">
+              <ion-icon slot="start" name="checkmark"></ion-icon>
+              Approve
+            </ion-button>
+            <ion-button fill="outline" color="danger" size="small" (click)="rejectGig(gig._id)">
+              <ion-icon slot="start" name="close"></ion-icon>
+              Reject
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ion-list>
+
+    <div class="empty-state" *ngIf="!isLoadingGigs && pendingGigs.length === 0">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <h3>No Pending Gigs</h3>
+      <p>All gigs have been reviewed</p>
+    </div>
+  </div>
+
+  <!-- Products Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'products'">
+    <div class="loading-container" *ngIf="isLoadingProducts"><ion-spinner name="crescent"></ion-spinner></div>
+
+    <ion-list lines="none" *ngIf="!isLoadingProducts">
+      <ion-card *ngFor="let product of pendingProducts" class="approval-card">
+        <ion-card-header>
+          <ion-card-title>{{ product.title }}</ion-card-title>
+          <ion-card-subtitle>${{ product.price }} • {{ product.seller_name || 'Unknown' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ product.description | slice:0:100 }}</p>
+          <div class="approval-actions">
+            <ion-button fill="outline" color="success" size="small" (click)="approveProduct(product._id)">
+              <ion-icon slot="start" name="checkmark"></ion-icon>
+              Approve
+            </ion-button>
+            <ion-button fill="outline" color="danger" size="small" (click)="rejectProduct(product._id)">
+              <ion-icon slot="start" name="close"></ion-icon>
+              Reject
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ion-list>
+
+    <div class="empty-state" *ngIf="!isLoadingProducts && pendingProducts.length === 0">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <h3>No Pending Products</h3>
+      <p>All products have been reviewed</p>
+    </div>
+  </div>
+
+  <!-- Users Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'users'">
+    <div class="loading-container" *ngIf="isLoadingUsers"><ion-spinner name="crescent"></ion-spinner></div>
+
+    <ion-list lines="none" *ngIf="!isLoadingUsers">
+      <ion-card *ngFor="let user of pendingUsers" class="approval-card">
+        <ion-card-header>
+          <ion-card-title>{{ user.full_name || user.name || 'User' }}</ion-card-title>
+          <ion-card-subtitle>{{ user.email }} • {{ user.role || 'Unknown' }}</ion-card-subtitle>
+        </ion-card-header>
+        <ion-card-content>
+          <div class="approval-actions">
+            <ion-button fill="outline" color="success" size="small" (click)="approveUser(user._id)">
+              <ion-icon slot="start" name="checkmark"></ion-icon>
+              Approve
+            </ion-button>
+            <ion-button fill="outline" color="danger" size="small" (click)="rejectUser(user._id)">
+              <ion-icon slot="start" name="close"></ion-icon>
+              Reject
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </ion-list>
+
+    <div class="empty-state" *ngIf="!isLoadingUsers && pendingUsers.length === 0">
+      <ion-icon name="checkmark-circle-outline"></ion-icon>
+      <h3>No Pending Users</h3>
+      <p>All users have been reviewed</p>
+    </div>
+  </div>
+</ion-content>

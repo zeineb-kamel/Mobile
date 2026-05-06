@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Digital Store</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [(ngModel)]="searchQuery"
+      placeholder="Search products..."
+      (ionInput)="filterProducts($event)"
+      animated>
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Categories Filter -->
+  <div class="categories-scroll" *ngIf="categories.length > 0">
+    <ion-chip
+      *ngFor="let cat of categories"
+      [color]="selectedCategory === cat ? 'primary' : 'medium'"
+      [outline]="selectedCategory !== cat"
+      (click)="filterByCategory(cat)">
+      <ion-label>{{ cat }}</ion-label>
+    </ion-chip>
+  </div>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- My Products Section -->
+  <div class="section-header" *ngIf="myProducts.length > 0">
+    <h2>My Products</h2>
+  </div>
+  <div class="products-grid" *ngIf="myProducts.length > 0">
+    <ion-row>
+      <ion-col size="6" *ngFor="let product of myProducts">
+        <ion-card button (click)="viewProduct(product._id)" class="product-card">
+          <div class="product-image">
+            <ion-icon name="document-outline"></ion-icon>
+          </div>
+          <ion-card-content>
+            <div class="product-info">
+              <h3>{{ product.title }}</h3>
+              <p class="price">${{ product.price }}</p>
+              <p class="seller" *ngIf="product.seller_name">{{ product.seller_name }}</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <!-- All Products -->
+  <div class="section-header" *ngIf="products.length > 0">
+    <h2>{{ myProducts.length > 0 ? 'Browse Store' : 'Digital Store' }}</h2>
+  </div>
+
+  <!-- Products Grid -->
+  <div class="products-grid" *ngIf="!isLoading">
+    <ion-row>
+      <ion-col size="6" *ngFor="let product of filteredProducts">
+        <ion-card button (click)="viewProduct(product._id)" class="product-card">
+          <div class="product-image">
+            <ion-icon name="document-outline"></ion-icon>
+          </div>
+          <ion-card-content>
+            <div class="product-info">
+              <h3>{{ product.title }}</h3>
+              <p class="price">${{ product.price }}</p>
+              <p class="seller" *ngIf="product.seller_name">{{ product.seller_name }}</p>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredProducts.length === 0">
+    <ion-icon name="storefront-outline"></ion-icon>
+    <h3>No Products Found</h3>
+    <p>Try a different category or check back later</p>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="isLoggedIn">
+    <ion-fab-button (click)="createProduct()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

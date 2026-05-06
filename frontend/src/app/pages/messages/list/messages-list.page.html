@@ -1,0 +1,60 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Messages</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-list lines="none" *ngIf="!isLoading && conversations.length > 0">
+    <ion-item
+      *ngFor="let conversation of conversations"
+      button
+      (click)="openChat(conversation.user?._id)"
+      class="conversation-item">
+      <ion-avatar slot="start">
+        <div class="avatar-initial">{{ (conversation.user?.full_name || '?') | slice:0:1 }}</div>
+      </ion-avatar>
+      <ion-label>
+        <div class="conversation-header">
+          <h2>{{ conversation.user?.full_name || 'User' }}</h2>
+          <span class="time" *ngIf="conversation.last_message?.created_at">
+            {{ conversation.last_message?.created_at | date:'shortTime' }}
+          </span>
+        </div>
+        <p class="last-message">{{ conversation.last_message?.content || 'No messages yet' }}</p>
+      </ion-label>
+      <ion-badge *ngIf="conversation.unread_count && conversation.unread_count > 0" color="primary" slot="end">
+        {{ conversation.unread_count }}
+      </ion-badge>
+    </ion-item>
+  </ion-list>
+
+  <!-- Empty state with actionable button -->
+  <div class="empty-state" *ngIf="!isLoading && conversations.length === 0">
+    <ion-icon name="chatbubbles-outline"></ion-icon>
+    <h3>No Conversations Yet</h3>
+    <p>Browse freelancers and start a conversation</p>
+    <ion-button fill="outline" color="primary" (click)="startNewConversation()" class="start-conv-btn">
+      <ion-icon slot="start" name="person-add"></ion-icon>
+      Browse Freelancers
+    </ion-button>
+  </div>
+
+  <!-- New Message FAB -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="startNewConversation()">
+      <ion-icon name="chatbubble"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

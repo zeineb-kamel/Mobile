@@ -1,0 +1,139 @@
+.form-container {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 8px 0;
+}
+
+.form-header {
+  margin-bottom: 32px;
+
+  h1 {
+    font-family: var(--ion-heading-font);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--ion-color-dark);
+    margin: 0 0 8px;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    font-size: 15px;
+    margin: 0;
+  }
+}
+
+/* File Upload */
+.file-upload-area {
+  border: 2px dashed #C4B5FD;
+  border-radius: 16px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: #FAF5FF;
+
+  &:hover {
+    border-color: #7C3AED;
+    background: #F3E8FF;
+  }
+}
+
+.file-upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 40px;
+    color: #7C3AED;
+  }
+
+  span {
+    font-size: 14px;
+    color: #4C1D95;
+    font-weight: 500;
+  }
+
+  .file-hint {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    font-weight: 400;
+  }
+}
+
+.file-selected {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+
+  ion-icon:first-child {
+    font-size: 28px;
+    color: #7C3AED;
+  }
+
+  .file-name {
+    font-size: 14px;
+    color: #4C1D95;
+    font-weight: 600;
+    flex: 1;
+    text-align: left;
+  }
+
+  ion-icon:last-child {
+    font-size: 22px;
+  }
+}
+
+.upload-note {
+  font-size: 12px;
+  color: #F59E0B;
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+/* Auth Button */
+.auth-button {
+  width: 100%;
+  margin-top: 24px;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #7C3AED, #8B5CF6);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--ion-heading-font);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "FreelanceHub",
+  "short_name": "FreelanceHub",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF5FF",
+  "theme_color": "#7C3AED"
+}

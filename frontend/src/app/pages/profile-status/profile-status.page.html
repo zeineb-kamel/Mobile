@@ -1,0 +1,76 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Profile Status</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Checking your profile status...</p>
+  </div>
+
+  <div class="status-container" *ngIf="!isLoading">
+    <!-- Pending State -->
+    <div class="status-card" *ngIf="status === 'pending'">
+      <div class="status-icon pending-icon">
+        <ion-icon name="time-outline"></ion-icon>
+      </div>
+      <h1>Profile Under Review</h1>
+      <p>Hello {{ userName }}, your profile has been submitted for review. An admin will verify your information shortly.</p>
+      <div class="status-timeline">
+        <div class="timeline-item completed">
+          <div class="timeline-dot"></div>
+          <span>Profile Created</span>
+        </div>
+        <div class="timeline-item active">
+          <div class="timeline-dot"></div>
+          <span>Under Review</span>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <span>Approved</span>
+        </div>
+      </div>
+      <ion-button expand="block" fill="outline" (click)="checkStatus()" class="check-btn">
+        Check Status Again
+      </ion-button>
+    </div>
+
+    <!-- Approved State -->
+    <div class="status-card" *ngIf="status === 'approved' || status === 'active'">
+      <div class="status-icon approved-icon">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+      </div>
+      <h1>Profile Approved!</h1>
+      <p>Congratulations {{ userName }}! Your profile has been approved. You can now start exploring gigs and sending proposals.</p>
+      <ion-button expand="block" routerLink="/gigs" class="get-started-btn">
+        Get Started
+      </ion-button>
+    </div>
+
+    <!-- Rejected State -->
+    <div class="status-card" *ngIf="status === 'rejected'">
+      <div class="status-icon rejected-icon">
+        <ion-icon name="close-circle-outline"></ion-icon>
+      </div>
+      <h1>Profile Not Approved</h1>
+      <p>Your profile was not approved. Please update your information and resubmit for review.</p>
+      <ion-button expand="block" routerLink="/onboarding" class="resubmit-btn">
+        Update Profile
+      </ion-button>
+    </div>
+
+    <!-- Blocked State -->
+    <div class="status-card" *ngIf="status === 'blocked'">
+      <div class="status-icon blocked-icon">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+      </div>
+      <h1>Account Blocked</h1>
+      <p>Your account has been blocked. Please contact support for more information.</p>
+    </div>
+  </div>
+</ion-content>

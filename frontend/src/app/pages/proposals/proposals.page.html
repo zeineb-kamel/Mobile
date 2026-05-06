@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Proposals</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-list lines="none" *ngIf="!isLoading">
+    <ion-card
+      *ngFor="let proposal of proposals"
+      button
+      (click)="viewOffer(proposal.offer_id)"
+      class="proposal-card">
+      <ion-card-header>
+        <div class="proposal-header">
+          <div>
+            <ion-card-title>{{ proposal.offer_title || 'Offer' }}</ion-card-title>
+            <ion-card-subtitle>
+              {{ proposal.freelancer_name ? 'By: ' + proposal.freelancer_name : '' }}
+            </ion-card-subtitle>
+          </div>
+          <span class="status-badge" [ngClass]="proposal.status">
+            {{ proposal.status }}
+          </span>
+        </div>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="proposal-meta">
+          <span class="meta-amount">${{ proposal.amount }}</span>
+          <span class="meta-date">{{ proposal.created_at | date:'mediumDate' }}</span>
+        </div>
+        <p>{{ proposal.message | slice:0:100 }}{{ proposal.message.length > 100 ? '...' : '' }}</p>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="!isLoading && proposals.length === 0">
+    <ion-icon name="document-text-outline"></ion-icon>
+    <h3>No Proposals</h3>
+    <p>You haven't submitted or received any proposals yet</p>
+  </div>
+</ion-content>

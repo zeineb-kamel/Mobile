@@ -1,0 +1,42 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - freelance-network
+
+  backend:
+    build: ./backend
+    ports:
+      - "5001:5001"
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/freelancehub
+      - PYTHONIOENCODING=utf-8
+    depends_on:
+      - mongo
+    networks:
+      - freelance-network
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - backend
+    networks:
+      - freelance-network
+    restart: unless-stopped
+    environment:
+      - API_URL=http://backend:5001/api
+
+volumes:
+  mongo_data:
+
+networks:
+  freelance-network:
+    driver: bridge

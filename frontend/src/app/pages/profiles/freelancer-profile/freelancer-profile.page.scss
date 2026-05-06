@@ -1,0 +1,160 @@
+.profile-header {
+  text-align: center;
+  padding: 32px 20px 24px;
+  background: linear-gradient(180deg, #7C3AED 0%, #8B5CF6 100%);
+  color: white;
+
+  .avatar-circle {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    border: 3px solid white;
+    font-family: var(--ion-heading-font);
+    font-weight: 700;
+    font-size: 36px;
+    color: white;
+  }
+
+  h1 {
+    font-family: var(--ion-heading-font);
+    font-weight: 700;
+    font-size: 24px;
+    margin: 0 0 4px;
+  }
+
+  .role-tag {
+    font-size: 14px;
+    opacity: 0.8;
+    margin: 0 0 16px;
+    text-transform: capitalize;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-bottom: 16px;
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-number {
+      font-family: var(--ion-heading-font);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+  }
+}
+
+.tabs-section {
+  padding: 16px;
+}
+
+.tab-content {
+  margin-top: 16px;
+}
+
+.info-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.06);
+
+  h3 {
+    font-family: var(--ion-heading-font);
+    font-weight: 600;
+    font-size: 13px;
+    color: #7C3AED;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 10px;
+  }
+
+  p {
+    font-size: 15px;
+    color: #4C1D95;
+    margin: 0 0 4px;
+    line-height: 1.6;
+  }
+
+  .text-muted {
+    color: var(--ion-color-medium);
+  }
+}
+
+.skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip {
+  display: inline-block;
+  padding: 6px 14px;
+  background: #7C3AED;
+  color: white;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gig-card {
+  margin: 8px 0;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.08);
+
+  p {
+    font-size: 13px;
+    color: #6B7280;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  .tag {
+    padding: 3px 10px;
+    background: #F3E8FF;
+    color: #7C3AED;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px;
+  color: var(--ion-color-medium);
+
+  ion-icon { font-size: 56px; margin-bottom: 12px; }
+  h3 { font-family: var(--ion-heading-font); color: var(--ion-color-dark); margin: 0 0 8px; }
+  p { margin: 0; font-size: 14px; }
+}

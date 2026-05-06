@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ userRole === 'client' ? 'My Offers' : userRole === 'admin' ? 'All Offers' : 'Browse Offers' }}</ion-title>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="userRole !== 'client'">
+    <ion-searchbar
+      [(ngModel)]="searchQuery"
+      placeholder="Search offers..."
+      (ionInput)="filterOffers($event)"
+      animated>
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ion-list lines="none" *ngIf="!isLoading">
+    <ion-card
+      *ngFor="let offer of filteredOffers"
+      button
+      (click)="viewOffer(offer._id)"
+      class="offer-card">
+      <ion-card-header>
+        <ion-card-title>{{ offer.title }}</ion-card-title>
+        <ion-card-subtitle *ngIf="offer.client_name">by {{ offer.client_name }}</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="offer-desc">{{ offer.description | slice:0:100 }}{{ offer.description.length > 100 ? '...' : '' }}</p>
+        <div class="offer-meta">
+          <div class="meta-item">
+            <ion-icon name="cash-outline" color="success"></ion-icon>
+            <span>Budget: ${{ offer.budget }}</span>
+          </div>
+          <div class="meta-item">
+            <ion-icon name="calendar-outline" color="primary"></ion-icon>
+            <span>Deadline: {{ offer.deadline | date:'mediumDate' }}</span>
+          </div>
+          <div class="meta-item" *ngIf="offer.proposal_count !== undefined">
+            <ion-icon name="document-text-outline" color="tertiary"></ion-icon>
+            <span>{{ offer.proposal_count }} proposals</span>
+          </div>
+        </div>
+        <div class="action-row" *ngIf="userRole === 'client'" (click)="$event.stopPropagation()">
+          <ion-button fill="clear" color="primary" size="small" (click)="editOffer(offer._id, $event)">
+            <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button fill="clear" color="danger" size="small" (click)="deleteOffer(offer._id, $event)">
+            <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+          </ion-button>
+        </div>
+        <ion-button expand="block" fill="outline" color="primary" *ngIf="userRole === 'freelancer'" (click)="submitProposal(offer._id, $event)">
+          Submit Proposal
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <div class="empty-state" *ngIf="!isLoading && filteredOffers.length === 0">
+    <ion-icon name="pricetag-outline"></ion-icon>
+    <h3>No Offers Available</h3>
+    <p>Check back later for new opportunities</p>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="userRole === 'client'">
+    <ion-fab-button (click)="createOffer()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

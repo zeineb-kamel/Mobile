@@ -1,0 +1,137 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>My Profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleEdit()">
+        {{ editMode ? 'Cancel' : 'Edit' }}
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- VIEW MODE -->
+  <div class="profile-container" *ngIf="!isLoading && !editMode">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <img *ngIf="user.avatar_url" [src]="user.avatar_url" class="avatar-img">
+        <div *ngIf="!user.avatar_url" class="avatar-placeholder">{{ userInitial }}</div>
+      </div>
+      <h1>{{ user.full_name }}</h1>
+      <div class="role-status-row">
+        <span class="role-badge-display" [ngClass]="'role-' + user.role">{{ user.role }}</span>
+        <span class="status-badge-display" [ngClass]="getStatusClass(user.status)">{{ user.status }}</span>
+      </div>
+    </div>
+
+    <!-- Info Sections -->
+    <div class="info-section">
+      <h3>Bio</h3>
+      <p>{{ user.bio || 'No bio added yet' }}</p>
+    </div>
+
+    <div class="info-section">
+      <h3>Skills</h3>
+      <div class="skills-row" *ngIf="user.skills?.length">
+        <span class="skill-chip" *ngFor="let skill of user.skills">{{ skill }}</span>
+      </div>
+      <p *ngIf="!user.skills?.length" class="text-muted">No skills added</p>
+    </div>
+
+    <div class="info-section">
+      <h3>Contact</h3>
+      <p>{{ user.email }}</p>
+      <p *ngIf="user.phone">{{ user.phone }}</p>
+    </div>
+
+    <!-- Client: Purchase History -->
+    <div class="info-section" *ngIf="userRole === 'client' && purchaseHistory.length > 0">
+      <div class="section-toggle" (click)="showPurchases = !showPurchases">
+        <h3>Purchase History ({{ purchaseHistory.length }})</h3>
+        <ion-icon [name]="showPurchases ? 'chevron-up' : 'chevron-down'"></ion-icon>
+      </div>
+      <div *ngIf="showPurchases">
+        <div class="history-item" *ngFor="let order of purchaseHistory" (click)="navigateTo('/store/' + order.product_id)">
+          <div class="history-info">
+            <span class="history-title">{{ order.product_name || 'Product' }}</span>
+            <span class="history-price">${{ order.amount }}</span>
+          </div>
+          <span class="history-date">{{ order.purchased_at | date:'shortDate' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Client: Posted Offers -->
+    <div class="info-section" *ngIf="userRole === 'client' && postedOffers.length > 0">
+      <div class="section-toggle" (click)="showOffers = !showOffers">
+        <h3>Posted Offers ({{ postedOffers.length }})</h3>
+        <ion-icon [name]="showOffers ? 'chevron-up' : 'chevron-down'"></ion-icon>
+      </div>
+      <div *ngIf="showOffers">
+        <div class="history-item" *ngFor="let offer of postedOffers" (click)="navigateTo('/offers/' + offer._id)">
+          <div class="history-info">
+            <span class="history-title">{{ offer.title }}</span>
+            <span class="history-status" [ngClass]="offer.status">{{ offer.status }}</span>
+          </div>
+          <span class="history-price">${{ offer.budget }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE -->
+  <div class="profile-container" *ngIf="!isLoading && editMode">
+    <h2>Edit Profile</h2>
+
+    <!-- Photo -->
+    <div class="photo-section" (click)="triggerFileInput()">
+      <div class="profile-avatar edit-avatar">
+        <img *ngIf="editAvatarUrl" [src]="editAvatarUrl" class="avatar-img">
+        <div *ngIf="!editAvatarUrl" class="avatar-placeholder">{{ userInitial }}</div>
+        <div class="camera-overlay">
+          <ion-icon name="camera"></ion-icon>
+        </div>
+      </div>
+      <input id="profile-photo-input" type="file" accept="image/*" hidden (change)="onPhotoSelected($event)">
+      <p class="photo-hint">Tap to change photo</p>
+    </div>
+
+    <div class="input-wrapper">
+      <label class="input-label">Full Name</label>
+      <input [(ngModel)]="editName" type="text" placeholder="Your name" class="clean-input">
+    </div>
+
+    <div class="input-wrapper">
+      <label class="input-label">Bio</label>
+      <textarea [(ngModel)]="editBio" placeholder="Tell clients about yourself" rows="4" class="clean-textarea"></textarea>
+    </div>
+
+    <div class="input-wrapper">
+      <label class="input-label">Skills</label>
+      <div class="skills-input-row">
+        <input [(ngModel)]="skillInput" (keyup.enter)="addSkill()" type="text" placeholder="Type and press Enter" class="clean-input">
+      </div>
+      <div class="skills-row">
+        <span class="skill-chip" *ngFor="let skill of editSkills">{{ skill }} <span class="remove-chip" (click)="removeSkill(skill)">&times;</span></span>
+      </div>
+    </div>
+
+    <div class="input-wrapper">
+      <label class="input-label">Phone</label>
+      <input [(ngModel)]="editPhone" type="tel" placeholder="+216 XX XXX XXX" class="clean-input">
+    </div>
+
+    <button class="save-button" (click)="saveProfile()" [disabled]="isSaving">
+      <span *ngIf="isSaving" class="spinner"></span>
+      {{ isSaving ? 'Saving...' : 'Save Changes' }}
+    </button>
+  </div>
+</ion-content>

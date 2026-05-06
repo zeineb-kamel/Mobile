@@ -1,0 +1,161 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/offers"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Offer Details</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <ng-container *ngIf="!isLoading && offer">
+    <!-- Offer Header -->
+    <div class="offer-header">
+      <div class="offer-status-row">
+        <span class="status-badge" [ngClass]="offer.status">{{ offer.status }}</span>
+        <span *ngIf="offer.deadline" class="deadline-badge">
+          <ion-icon name="calendar-outline"></ion-icon>
+          {{ offer.deadline | date:'mediumDate' }}
+        </span>
+      </div>
+      <h1>{{ offer.title }}</h1>
+      <div class="offer-meta">
+        <span class="meta-item">
+          <ion-icon name="cash-outline"></ion-icon>
+          Budget: ${{ offer.budget }}
+        </span>
+        <span class="meta-item" *ngIf="offer.client_name">
+          <ion-icon name="person-outline"></ion-icon>
+          {{ offer.client_name }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Client Info & Contact -->
+    <div class="info-section">
+      <h3>Client</h3>
+      <div class="client-info">
+        <ion-icon name="person-circle" color="primary"></ion-icon>
+        <span>{{ offer.client_name || 'Client' }}</span>
+      </div>
+    </div>
+
+    <!-- Description -->
+    <div class="info-section">
+      <h3>Description</h3>
+      <p>{{ offer.description }}</p>
+    </div>
+
+    <!-- Contact Client Button (for freelancers) -->
+    <ion-button expand="block" fill="outline" color="primary" (click)="contactClient()" *ngIf="isFreelancer && !isOwnOffer" class="contact-btn">
+      <ion-icon slot="start" name="chatbubble"></ion-icon>
+      Contact Client
+    </ion-button>
+
+    <!-- Proposals Section -->
+    <div class="proposals-section">
+      <div class="section-header">
+        <h3>Proposals ({{ proposals.length }})</h3>
+        <ion-button
+          *ngIf="isFreelancer && !isOwnOffer"
+          fill="outline"
+          size="small"
+          (click)="showProposalForm = !showProposalForm">
+          {{ showProposalForm ? 'Cancel' : 'Submit Proposal' }}
+        </ion-button>
+      </div>
+
+      <!-- Proposal Form -->
+      <div class="proposal-form" *ngIf="showProposalForm">
+        <div class="input-wrapper">
+          <label class="input-label">Your Bid ($)</label>
+          <input
+            [(ngModel)]="proposalAmount"
+            name="proposalAmount"
+            type="number"
+            placeholder="Enter your amount"
+            class="clean-input">
+        </div>
+        <div class="input-wrapper">
+          <label class="input-label">Message</label>
+          <textarea
+            [(ngModel)]="proposalMessage"
+            name="proposalMessage"
+            placeholder="Why should they hire you?"
+            rows="4"
+            class="clean-textarea"></textarea>
+        </div>
+        <ion-button expand="block" (click)="submitProposal()" [disabled]="isSubmitting">
+          <ion-spinner *ngIf="isSubmitting" slot="start" name="crescent"></ion-spinner>
+          {{ isSubmitting ? 'Submitting...' : 'Submit Proposal' }}
+        </ion-button>
+      </div>
+
+      <!-- Proposals List -->
+      <ion-list lines="none" *ngIf="proposals.length > 0">
+        <ion-card *ngFor="let proposal of proposals" class="proposal-card">
+          <ion-card-header>
+            <div class="proposal-header">
+              <div>
+                <ion-card-title>{{ proposal.freelancer_name || 'Freelancer' }}</ion-card-title>
+                <ion-card-subtitle>Bid: ${{ proposal.amount }}</ion-card-subtitle>
+              </div>
+              <span class="status-badge" [ngClass]="proposal.status">
+                {{ proposal.status }}
+              </span>
+            </div>
+          </ion-card-header>
+          <ion-card-content>
+            <p>{{ proposal.message }}</p>
+            <div class="proposal-actions" *ngIf="isOwnOffer && proposal.status === 'pending'">
+              <ion-button fill="outline" color="success" size="small" (click)="acceptProposal(proposal._id)">
+                Accept
+              </ion-button>
+              <ion-button fill="outline" color="danger" size="small" (click)="rejectProposal(proposal._id)">
+                Reject
+              </ion-button>
+              <ion-button fill="outline" color="primary" size="small" (click)="contactFreelancer(proposal.freelancer_id)">
+                <ion-icon slot="start" name="chatbubble"></ion-icon>
+                Chat
+              </ion-button>
+            </div>
+            <div class="proposal-actions" *ngIf="isOwnOffer && proposal.status === 'accepted'">
+              <ion-button fill="outline" color="primary" size="small" (click)="contactFreelancer(proposal.freelancer_id)">
+                <ion-icon slot="start" name="chatbubble"></ion-icon>
+                Chat
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </ion-list>
+
+      <div class="empty-state" *ngIf="proposals.length === 0 && !showProposalForm">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <h3>No Proposals Yet</h3>
+        <p *ngIf="isFreelancer && !isOwnOffer">Be the first to submit a proposal!</p>
+      </div>
+    </div>
+
+    <!-- Client Actions -->
+    <div class="ion-padding" *ngIf="isOwnOffer">
+      <ng-container [ngSwitch]="offer.status">
+        <ion-button *ngSwitchCase="'in_progress'" expand="block" fill="outline" color="success" (click)="markCompleted()">
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+          Mark as Completed
+        </ion-button>
+        <ion-button *ngSwitchCase="'open'" expand="block" fill="outline" color="warning" (click)="cancelOffer()">
+          <ion-icon slot="start" name="close-circle"></ion-icon>
+          Cancel Offer
+        </ion-button>
+      </ng-container>
+      <ion-button *ngIf="offer.status === 'open'" expand="block" fill="outline" color="danger" (click)="cancelOffer()" class="mt-8">
+        <ion-icon slot="start" name="close-circle"></ion-icon>
+        Cancel Offer
+      </ion-button>
+    </div>
+  </ng-container>
+</ion-content>
